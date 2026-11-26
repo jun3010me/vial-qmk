@@ -153,6 +153,10 @@ int qmk_settings_set(uint16_t qsid, const void *setting, size_t maxsz);
 
 uint16_t qs_get_tapping_term(uint16_t keycode, keyrecord_t *record);
 
+/* Return true to disable Flow Tap when `keycode` is the tap-hold key just
+ * pressed. Does not affect its role as the previous key. Default: false. */
+bool is_flow_tap_excluded_user(uint16_t keycode);
+
 extern qmk_settings_t QS;
 
 /* tapping */

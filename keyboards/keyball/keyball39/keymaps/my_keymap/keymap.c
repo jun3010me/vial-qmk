@@ -940,6 +940,24 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 };
 // clang-format on
 
+// Flow Tap: never force the thumb layer keys to tap when they are the key
+// just pressed, so e.g. typing a letter then holding LT(5, KC_SPC) still
+// enters the number layer. As the *previous* key they still count (via the
+// stock is_flow_tap_key()), so a home-row mod pressed right after Space keeps
+// Flow Tap's misfire protection. The term itself stays adjustable in Vial.
+// quantum/qmk_settings.c defines get_flow_tap_term() non-weakly, so this is
+// done through its weak is_flow_tap_excluded_user() hook.
+bool is_flow_tap_excluded_user(uint16_t keycode) {
+    switch (keycode) {
+        case LT(5, KC_SPC):
+        case LT(2, KC_SPC):
+        case LT(3, KC_MINS):
+        case LT(4, KC_ENT):
+            return true;
+    }
+    return false;
+}
+
 #ifdef CHORDAL_HOLD
 // Chordal Hold handedness, in the same LAYOUT_universal order as the keymaps above.
 // The auto-generated default (from keyboard.json, LAYOUT_dual_ball order) does not
